@@ -1,11 +1,14 @@
 import {
   LoginRequest,
   LoginResponse,
+  otpRequest,
   RegisterRequest,
   RegisterResponse,
+  User,
 } from "@/interfaces/auth.interface";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "..";
+
 
 export const apiSlice = createApi({
   reducerPath: "apiSlice",
@@ -58,7 +61,47 @@ export const apiSlice = createApi({
         body: data,
       }),
     }),
+    otpLinkRequest:builder.mutation<void,{email:string}>({
+      query:(data)=>({
+        url:"/auth/otp/request",
+        method:"POST",
+        body:data,
+      })
+    }),
+    otpLinkVerify:builder.mutation<LoginResponse,otpRequest>({
+      query:(data)=>({
+        url:"/auth/otp/verify",
+        method:"POST",
+        body:data,
+      })
+    }),
+    forgotPassword: builder.mutation<void, { email: string }>({
+      query: (data) => ({
+        url: "/auth/forgot-password",
+        method: "POST",
+        body: data,
+      }),
+    }),
+    resetPassword: builder.mutation<void, { token: string; newPassword: string }>({
+      query: (data) => ({
+        url: "/auth/reset-password",
+        method: "POST",
+        body: data,
+      }),
+    }),
+    getUserDetails: builder.query<User[], void>({
+      query: () => ({
+        url: "/auth/userdetails",
+        method: "GET",
+      }),
+    }),
+    logout: builder.mutation<void, void>({
+      query: () => ({
+        url: "/auth/logout",
+        method: "POST",
+      }),
+    }),
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useMagicLinkRequestMutation, useMagicLinkVerifyMutation, useGoogleCallbackMutation, useGoogleTokenMutation } = apiSlice;
+export const { useLoginMutation, useRegisterMutation, useMagicLinkRequestMutation, useMagicLinkVerifyMutation, useGoogleCallbackMutation, useGoogleTokenMutation, useOtpLinkRequestMutation, useOtpLinkVerifyMutation, useForgotPasswordMutation, useResetPasswordMutation, useGetUserDetailsQuery, useLogoutMutation } = apiSlice;

@@ -27,6 +27,10 @@ export interface RegisterRequest {
   firstName: string;
   lastName: string;
 }
+export interface otpRequest {
+  email: string;
+  code: string;
+}
 
 export type LoginResponse = Root & User;
 export type RegisterResponse = Root & User;
